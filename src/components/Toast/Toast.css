@@ -1,0 +1,34 @@
+.toast-buttons{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.toast-container{
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.item-container{
+    display: flex;
+    border: 2px solid black;
+    padding: 4px;
+    justify-content: space-between;
+    width: 400px;
+    border-radius: 8px;
+    padding: 10px
+}
+
+.desc{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.cross{
+    font-size: 18px;
+    cursor: pointer;
+}
