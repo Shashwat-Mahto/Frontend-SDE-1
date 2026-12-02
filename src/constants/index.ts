@@ -8,5 +8,6 @@ export const routes = [
   {title:"Country Capital Game" , route:"/cc"},
   { title: "Array Manipulation", route: "/array-manipulation" },
   { title: "Multi Select Input", route: "/multi-select-input" },
-  {title: "Toast" , route:"/toast"}
+  {title: "Toast" , route:"/toast"},
+  { title: "Checkboxes", route: "/check-box" }
 ];
