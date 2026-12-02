@@ -65,9 +65,24 @@ function CheckboxesPage() {
 
     node.children?.forEach((child) => ids.push(...getAllDesendants(child)))
 
-    return ids
+    return ids;
 
 
+  }
+
+  const syncParents = (nodes:CheckboxNode[] , updated:SelectedNodeType)=>{
+
+    nodes.forEach((node)=>{
+      
+      if(!node.children?.length) return;
+
+      syncParents(node.children , updated);
+
+      const allChildrendSelected = node.children.every((child) => updated.has(child.id));
+
+      if(allChildrendSelected) updated.add(node.id);
+      else updated.delete(node.id);
+    })
   }
   const handleChange = (node:CheckboxNode)=>{
     const ids = getAllDesendants(node);
@@ -77,13 +92,14 @@ function CheckboxesPage() {
       const updated : SelectedNodeType = new Set(prev);
 
 
-      ids.forEach((id)=> {
-        const isChecked = updated.has(id);
+      const isChecked = prev.has(node.id);
 
+      ids.forEach((id) => {
         if(isChecked) updated.delete(id);
         else updated.add(id);
-      });
+      })
 
+      syncParents(checkboxConfig , updated);
       return updated;
 
     })
