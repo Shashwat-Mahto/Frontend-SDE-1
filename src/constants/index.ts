@@ -10,5 +10,6 @@ export const routes = [
   { title: "Multi Select Input", route: "/multi-select-input" },
   {title: "Toast" , route:"/toast"},
   { title: "Checkboxes", route: "/check-box" },
-  { title: "Spotlight Grid", route: "/spotlight-grid" }
+  { title: "Spotlight Grid", route: "/spotlight-grid" },
+  { title: "Toggle Cell", route: "/toggle-cell" }
 ];
