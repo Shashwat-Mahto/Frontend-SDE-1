@@ -32,6 +32,7 @@ const CountryCapitalPage = lazy(()=>import("./pages/CountryCapitalPage.tsx"))
 const MultiSelectInputPage = lazy(() => import("./pages/MultiSelectInputPage.tsx"));
 const ToastPage = lazy(()=>import("./pages/ToastPage.tsx"));
 const CheckboxesPage = lazy(() => import("./pages/CheckboxesPage.tsx"));
+const SpotlightGridPage = lazy(() => import("./pages/SpotlightGridPage.tsx"));
 
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -45,7 +46,8 @@ const router = createBrowserRouter([
   { path: "/array-manipulation", element: <ArrayManipulation /> },
   { path: "/multi-select-input", element: <MultiSelectInputPage /> },
   {path:"/toast" , element:<ToastPage/>},
-  { path: "/check-box", element: <CheckboxesPage /> }
+  { path: "/check-box", element: <CheckboxesPage /> },
+  { path: "/spotlight-grid", element: <SpotlightGridPage /> }
 ]);
 
 function App() {

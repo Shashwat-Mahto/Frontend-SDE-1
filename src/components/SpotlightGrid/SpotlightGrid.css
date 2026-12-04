@@ -1,0 +1,14 @@
+.container{
+    display: grid;
+   
+}
+
+.cell{
+    height: 100px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.spotlight{
+    background-color: wheat;
+}
