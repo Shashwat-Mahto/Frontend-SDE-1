@@ -98,62 +98,58 @@ const user = {
       lng: 77.2,
     },
   },
-};
+  skills: ["react", "node"],
+  projects: [
+    { title: "Dashboard", tech: ["react", "redux"] },
+    { title: "API", tech: ["express"] },
+  ],
 
+  manager: null,
+  meta: {},
+  previousRoles: [],
+};
 
 // const helper  = (obj , result , oldKey)=>{
 
-//   const newKey = 
+//   const newKey =
 // }
 
-
- let result = {}
-const flattenObj = (obj , key='')=>{ 
-  for(let item in obj){
+let result = {};
+const flattenObj = (obj, key = "") => {
+  for (let item in obj) {
     const newKey = key === "" ? item : `${key}.${item}`;
-    if(obj[item]!== null &&  !Array.isArray(obj[item]) &&  typeof obj[item] === 'object'){
-      // do something
-      flattenObj(obj[item] , newKey)
+    if(obj[item]!==null && typeof obj[item] === 'object' && Object.keys(obj[item].length === 0)){
+      result[newKey] = obj[item];
     }
-    else{
+    else if (obj[item] !== null && typeof obj[item] === "object") {
+      // do something
+      flattenObj(obj[item], newKey);
+    } else {
       result[newKey] = obj[item];
     }
   }
 
   return result;
-}
+};
 
 let answer = flattenObj(user);
-console.log("q16" , answer);
+console.log("q16", answer);
 
-
-
-
-// ---------------------------------------------------------------------------
-// Full solution: covers all requirements (arrays, null, empty {} / [], custom
-// separator, no global state, input not mutated).
-// ---------------------------------------------------------------------------
-
-const flattenObject = (obj, separator = ".") => {
-  const result = {}; // local, so every call starts fresh
+const BetterFlatten = (obj, separator = ".") => {
+  const result = {};
 
   const helper = (value, prefix) => {
-    const isObjectLike = value !== null && typeof value === "object"; // arrays included
+    const isObjectLike = value !== null && typeof value === "object";
 
-    // Leaf: primitive / null / undefined → store at current path
     if (!isObjectLike) {
       result[prefix] = value;
       return;
     }
-
-    const keys = Object.keys(value); // for arrays → ["0", "1", ...]
-
-    // Empty {} or [] → keep as-is (skip at root, there is no path yet)
+    const keys = Object.keys(value);
     if (keys.length === 0) {
       if (prefix) result[prefix] = value;
       return;
     }
-
     keys.forEach((key) => {
       const newKey = prefix ? `${prefix}${separator}${key}` : key;
       helper(value[key], newKey);
@@ -164,17 +160,6 @@ const flattenObject = (obj, separator = ".") => {
   return result;
 };
 
-const fullUser = {
-  ...user,
-  skills: ["react", "node"],
-  projects: [
-    { title: "Dashboard", tech: ["react", "redux"] },
-    { title: "API", tech: ["express"] },
-  ],
-  manager: null,
-  meta: {},
-  previousRoles: [],
-};
 
-console.log("q16 full", flattenObject(fullUser));
-console.log("q16 separator", flattenObject({ a: { b: { c: 1 } } }, "_"));
+console.log("q16 full", BetterFlatten(user));
+console.log("q16 separator", BetterFlatten({ a: { b: { c: 1 } } }, "_"));
