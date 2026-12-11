@@ -23,6 +23,16 @@ const ArrayManipulation = lazy(async () => {
   return page;
 });
 
+// Same as above, for the recursion on objects problems.
+const RecursionOnObjects = lazy(async () => {
+  const problems = import.meta.glob("./recursionOnObjects/*.js");
+  const [page] = await Promise.all([
+    import("./pages/OpenConsole.tsx"),
+    ...Object.values(problems).map((load) => load()),
+  ]);
+  return page;
+});
+
 const AccordionPage = lazy(() => import("./pages/AccordionPage.tsx"));
 const DebouncePage = lazy(() => import("./pages/DebouncePage.tsx"));
 const TabPage = lazy(()=>import("./pages/TabPage.tsx"));
@@ -49,7 +59,8 @@ const router = createBrowserRouter([
   {path:"/toast" , element:<ToastPage/>},
   { path: "/check-box", element: <CheckboxesPage /> },
   { path: "/spotlight-grid", element: <SpotlightGridPage /> },
-  { path: "/toggle-cell", element: <ToggleCellPage /> }
+  { path: "/toggle-cell", element: <ToggleCellPage /> },
+  { path: "/recursion-on-objects", element: <RecursionOnObjects /> }
 ]);
 
 function App() {
