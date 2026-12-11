@@ -118,10 +118,13 @@ let result = {};
 const flattenObj = (obj, key = "") => {
   for (let item in obj) {
     const newKey = key === "" ? item : `${key}.${item}`;
-    if(obj[item]!==null && typeof obj[item] === 'object' && Object.keys(obj[item].length === 0)){
+    if (
+      obj[item] !== null &&
+      typeof obj[item] === "object" &&
+      Object.keys(obj[item]).length === 0
+    ) {
       result[newKey] = obj[item];
-    }
-    else if (obj[item] !== null && typeof obj[item] === "object") {
+    } else if (obj[item] !== null && typeof obj[item] === "object") {
       // do something
       flattenObj(obj[item], newKey);
     } else {
@@ -159,7 +162,6 @@ const BetterFlatten = (obj, separator = ".") => {
   helper(obj, "");
   return result;
 };
-
 
 console.log("q16 full", BetterFlatten(user));
 console.log("q16 separator", BetterFlatten({ a: { b: { c: 1 } } }, "_"));
