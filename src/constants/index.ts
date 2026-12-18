@@ -11,5 +11,6 @@ export const routes = [
   {title: "Toast" , route:"/toast"},
   { title: "Checkboxes", route: "/check-box" },
   { title: "Spotlight Grid", route: "/spotlight-grid" },
-  { title: "Toggle Cell", route: "/toggle-cell" }
+  { title: "Toggle Cell", route: "/toggle-cell" },
+  { title: "Recursion on Objects", route: "/recursion-on-objects" }
 ];
