@@ -12,5 +12,6 @@ export const routes = [
   { title: "Checkboxes", route: "/check-box" },
   { title: "Spotlight Grid", route: "/spotlight-grid" },
   { title: "Toggle Cell", route: "/toggle-cell" },
-  { title: "Recursion on Objects", route: "/recursion-on-objects" }
+  { title: "Recursion on Objects", route: "/recursion-on-objects" },
+  { title: "Nested Checkboxes", route: "/nested-checkboxes" }
 ];
