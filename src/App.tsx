@@ -45,6 +45,7 @@ const CheckboxesPage = lazy(() => import("./pages/CheckboxesPage.tsx"));
 const SpotlightGridPage = lazy(() => import("./pages/SpotlightGridPage.tsx"));
 const ToggleCellPage = lazy(() => import("./pages/ToggleCellPage.tsx"));
 const NestedCheckboxesPage = lazy(() => import("./pages/NestedCheckboxesPage.tsx"));
+const UserDirectoryPage = lazy(() => import("./pages/UserDirectoryPage.tsx"));
 
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -62,7 +63,8 @@ const router = createBrowserRouter([
   { path: "/spotlight-grid", element: <SpotlightGridPage /> },
   { path: "/toggle-cell", element: <ToggleCellPage /> },
   { path: "/recursion-on-objects", element: <RecursionOnObjects /> },
-  { path: "/nested-checkboxes", element: <NestedCheckboxesPage /> }
+  { path: "/nested-checkboxes", element: <NestedCheckboxesPage /> },
+  { path: "/user-directory", element: <UserDirectoryPage /> }
 ]);
 
 function App() {
